@@ -1,0 +1,55 @@
+{
+	"name": "AzureSqlTable3",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sqlserverciti",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ADFName",
+				"type": "varchar"
+			},
+			{
+				"name": "PipelineName",
+				"type": "varchar"
+			},
+			{
+				"name": "RunID",
+				"type": "varchar"
+			},
+			{
+				"name": "RunStart",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "RunEnd",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "Status",
+				"type": "varchar"
+			},
+			{
+				"name": "ErrorMessage",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "efn",
+			"table": "ADFPipelineLogs"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

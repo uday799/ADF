@@ -1,0 +1,16 @@
+{
+	"name": "ADFciti",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e443856c-23fe-498d-af9c-1d776d9fce22",
+		"tenantId": "01920d88-c325-4691-8832-1a29a6fb0db1"
+	}
+}

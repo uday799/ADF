@@ -1,0 +1,100 @@
+{
+	"name": "get_files_names",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_blobciti",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"container": "source"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "year",
+				"type": "String"
+			},
+			{
+				"name": "mineral",
+				"type": "String"
+			},
+			{
+				"name": "country",
+				"type": "String"
+			},
+			{
+				"name": "is_rare_earth",
+				"type": "String"
+			},
+			{
+				"name": "end_use",
+				"type": "String"
+			},
+			{
+				"name": "mine_production_tonnes",
+				"type": "String"
+			},
+			{
+				"name": "production_share_pct",
+				"type": "String"
+			},
+			{
+				"name": "reserves_tonnes",
+				"type": "String"
+			},
+			{
+				"name": "years_of_reserves",
+				"type": "String"
+			},
+			{
+				"name": "refined_share_pct",
+				"type": "String"
+			},
+			{
+				"name": "price_usd_per_tonne",
+				"type": "String"
+			},
+			{
+				"name": "demand_growth_pct",
+				"type": "String"
+			},
+			{
+				"name": "export_control_active",
+				"type": "String"
+			},
+			{
+				"name": "hhi",
+				"type": "String"
+			},
+			{
+				"name": "top_country_share_pct",
+				"type": "String"
+			},
+			{
+				"name": "supply_risk_score",
+				"type": "String"
+			},
+			{
+				"name": "high_supply_risk",
+				"type": "String"
+			},
+			{
+				"name": "disruption",
+				"type": "String"
+			},
+			{
+				"name": "disruption_next_year",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,124 @@
+{
+	"name": "Copy onprem tables to files blob",
+	"properties": {
+		"activities": [
+			{
+				"name": "ForEach1",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@variables('Tables')",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Copy data1",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobStorageWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "AzureSqlTable4",
+									"type": "DatasetReference",
+									"parameters": {
+										"schemaname": {
+											"value": "@item().SourceSchema",
+											"type": "Expression"
+										},
+										"tablename": {
+											"value": "@item().SourceTableName",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DelimitedText4",
+									"type": "DatasetReference",
+									"parameters": {
+										"filename": {
+											"value": "@item().SinkFileName",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"variables": {
+			"Tables": {
+				"type": "Array",
+				"defaultValue": [
+					{
+						"SourceSchema": "SalesLT",
+						"SourceTableName": "Address",
+						"SinkFileName": "Address"
+					},
+					{
+						"SourceSchema": "SalesLT",
+						"SourceTableName": "Customer",
+						"SinkFileName": "Customer"
+					},
+					{
+						"SourceSchema": "SalesLT",
+						"SourceTableName": "Product",
+						"SinkFileName": "Product"
+					},
+					{
+						"SourceSchema": "SalesLT",
+						"SourceTableName": "ProductCategory",
+						"SinkFileName": "ProductCategory"
+					},
+					{
+						"SourceSchema": "SalesLT",
+						"SourceTableName": "ProductModel",
+						"SinkFileName": "ProductModel"
+					}
+				]
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-07T18:05:11Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

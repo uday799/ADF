@@ -1,0 +1,100 @@
+{
+	"name": "email_logs_adf_pipeline",
+	"properties": {
+		"activities": [
+			{
+				"name": "Lookup1",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderStoredProcedureName": "[efn].[uspEmailNotificationforADFPipeline]",
+						"storedProcedureParameters": {
+							"ADFName": {
+								"type": "String",
+								"value": null
+							},
+							"EndTime": {
+								"type": "DateTime",
+								"value": null
+							},
+							"ErrorDescription": {
+								"type": "String",
+								"value": null
+							},
+							"LogKey": {
+								"type": "Int32",
+								"value": null
+							},
+							"PipelineName": {
+								"type": "String",
+								"value": null
+							},
+							"RunID": {
+								"type": "String",
+								"value": null
+							},
+							"StartTime": {
+								"type": "DateTime",
+								"value": {
+									"value": "@utcNow()",
+									"type": "Expression"
+								}
+							},
+							"to": {
+								"type": "String",
+								"value": "udaysai299@gmail.com"
+							}
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "AzureSqlTable7",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Web1",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Lookup1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://prod-02.centralindia.logic.azure.com:443/workflows/83cd79a8a63b4fcf932149e4f8cf5e66/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=oPubl6T3BKaqCF-TA0zgl1e3ZCVGh7qYYv4uGFsYlak",
+					"body": {
+						"value": "@concat('{\n    \"To\":\"',activity('Lookup1').output.firstRow.toadd,'\",\n    \"Subject\":\"',activity('Lookup1').output.firstRow.subject,'\",\n     \"body\":\"',activity('Lookup1').output.firstRow.body,'\"\n}')",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-12-08T12:10:01Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
