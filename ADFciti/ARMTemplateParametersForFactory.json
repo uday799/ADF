@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ADFciti"
+		},
+		"ls_blobciti_connectionString": {
+			"value": ""
+		},
+		"ls_sqlserverciti_password": {
+			"value": ""
+		},
+		"onpremiseSqlServer1_password": {
+			"value": ""
+		},
+		"ls_sqlserverciti_properties_typeProperties_server": {
+			"value": "citigiw.database.windows.net"
+		},
+		"ls_sqlserverciti_properties_typeProperties_database": {
+			"value": "citigiwdb"
+		},
+		"ls_sqlserverciti_properties_typeProperties_userName": {
+			"value": "udayadmin"
+		},
+		"onpremiseSqlServer1_properties_typeProperties_server": {
+			"value": "UdaySai"
+		},
+		"onpremiseSqlServer1_properties_typeProperties_database": {
+			"value": "go"
+		},
+		"onpremiseSqlServer1_properties_typeProperties_userName": {
+			"value": "udaysai\\udays"
+		}
+	}
+}
